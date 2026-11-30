@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>День Конституции Республики Узбекистан — 8 декабря</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --uz-blue: #0099B5;
+            --uz-blue-dark: #007791;
+            --uz-red: #CE1126;
+            --uz-green: #1EB53A;
+            --uz-green-dark: #158f2c;
+            --uz-white: #FFFFFF;
+            --uz-gold: #D4AF37;
+            --bg-light: #F4F8FA;
+            --text-dark: #1A2530;
+            --text-muted: #526373;
+            --shadow-soft: 0 10px 30px rgba(0, 153, 181, 0.12);
+            --shadow-card: 0 15px 35px rgba(26, 37, 48, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Flag Ribbon Top */
+        .flag-ribbon {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .ribbon-blue { height: 5px; background: var(--uz-blue); }
+        .ribbon-red { height: 2px; background: var(--uz-red); }
+        .ribbon-white { height: 4px; background: var(--uz-white); }
+        .ribbon-green { height: 5px; background: var(--uz-green); }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 16px;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 999;
+            padding: 12px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(0, 153, 181, 0.15);
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 800;
+            font-size: 1.1rem;
+            color: var(--uz-blue-dark);
+            text-decoration: none;
+        }
+
+        .mini-flag {
+            width: 34px;
+            height: 22px;
+            border-radius: 3px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+            border: 1px solid #ddd;
+        }
+        .mini-flag div:nth-child(1) { flex: 1; background: var(--uz-blue); }
+        .mini-flag div:nth-child(2) { height: 1.5px; background: var(--uz-red); }
+        .mini-flag div:nth-child(3) { flex: 1; background: var(--uz-white); }
+        .mini-flag div:nth-child(4) { height: 1.5px; background: var(--uz-red); }
+        .mini-flag div:nth-child(5) { flex: 1; background: var(--uz-green); }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--uz-blue);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background: var(--uz-green);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section in Flag Colors */
+        .hero {
+            margin-top: 60px;
+            min-height: 92vh;
+            background: linear-gradient(180deg, 
+                var(--uz-blue) 0%, 
+                var(--uz-blue-dark) 36%, 
+                var(--uz-red) 36.5%, 
+                var(--uz-red) 37.5%, 
+                var(--uz-white) 38%, 
+                var(--uz-white) 62%, 
+                var(--uz-red) 62.5%, 
+                var(--uz-red) 63.5%, 
+                var(--uz-green) 64%, 
+                var(--uz-green-dark) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Subtle National Pattern Overlay */
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(rgba(255,255,255,0.15) 1px, transparent 1px);
+            background-size: 24px 24px;
+            pointer-events: none;
+        }
+
+        .hero-card {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(15px);
+            max-width: 920px;
+            width: 100%;
+            border-radius: 28px;
+            padding: 50px 40px;
+            text-align: center;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.25);
+            border-top: 6px solid var(--uz-blue);
+            border-bottom: 6px solid var(--uz-green);
+            position: relative;
+            z-index: 2;
+            animation: fadeUp 0.9s ease-out;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .crescent-stars {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--uz-blue);
+            color: var(--uz-white);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0, 153, 181, 0.35);
+        }
+
+        .date-badge {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--uz-blue-dark), var(--uz-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.1;
+            margin-bottom: 10px;
+        }
+
+        .hero h1 {
+            font-size: 2.3rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 18px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 720px;
+            margin: 0 auto 30px;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 32px;
+        }
+
+        .stat-box {
+            background: var(--bg-light);
+            padding: 18px 10px;
+            border-radius: 16px;
+            border-bottom: 3px solid var(--uz-blue);
+            transition: transform 0.3s;
+        }
+
+        .stat-box:nth-child(2) { border-bottom-color: var(--uz-red); }
+        .stat-box:nth-child(3) { border-bottom-color: var(--uz-green); }
+        .stat-box:nth-child(4) { border-bottom-color: var(--uz-gold); }
+
+        .stat-box:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-num {
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: var(--uz-blue-dark);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--uz-blue);
+            color: var(--uz-white);
+            box-shadow: 0 8px 20px rgba(0, 153, 181, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: var(--uz-blue-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: var(--uz-green);
+            color: var(--uz-white);
+            box-shadow: 0 8px 20px rgba(30, 181, 58, 0.3);
+        }
+
+        .btn-secondary:hover {
+            background: var(--uz-green-dark);
+            transform: translateY(-2px);
+        }
+
+        /* Section Styling */
+        section {
+            padding: 80px 5%;
+            max-width: 1240px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-tag {
+            display: inline-block;
+            color: var(--uz-red);
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        .section-header h2 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+        }
+
+        .section-line {
+            width: 80px;
+            height: 4px;
+            margin: 0 auto;
+            border-radius: 2px;
+            background: linear-gradient(90deg, var(--uz-blue), var(--uz-red), var(--uz-green));
+        }
+
+        /* Flag Symbolism Interactive Cards */
+        .symbolism-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+        }
+
+        .sym-card {
+            background: var(--uz-white);
+            border-radius: 20px;
+            padding: 28px;
+            box-shadow: var(--shadow-card);
+            border-top: 6px solid var(--uz-blue);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .sym-card.red { border-top-color: var(--uz-red); }
+        .sym-card.white { border-top-color: #CBD5E1; }
+        .sym-card.green { border-top-color: var(--uz-green); }
+
+        .sym-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+        }
+
+        .sym-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 18px;
+            color: white;
+        }
+
+        /* Timeline Section */
+        .timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--uz-blue), var(--uz-red), var(--uz-green));
+            border-radius: 4px;
+        }
+
+        .timeline-item {
+            display: flex;
+            justify-content: flex-end;
+            padding-right: 50%;
+            position: relative;
+            margin-bottom: 40px;
+        }
+
+        .timeline-item:nth-child(even) {
+            justify-content: flex-start;
+            padding-right: 0;
+            padding-left: 50%;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            top: 20px;
+            transform: translateX(-50%);
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: var(--uz-white);
+            border: 5px solid var(--uz-blue);
+            z-index: 2;
+            box-shadow: 0 0 0 4px rgba(0, 153, 181, 0.2);
+        }
+
+        .timeline-item:nth-child(even) .timeline-dot {
+            border-color: var(--uz-green);
+            box-shadow: 0 0 0 4px rgba(30, 181, 58, 0.2);
+        }
+
+        .timeline-content {
+            background: var(--uz-white);
+            padding: 24px;
+            border-radius: 18px;
+            box-shadow: var(--shadow-card);
+            width: 90%;
+            position: relative;
+            transition: transform 0.3s;
+        }
+
+        .timeline-content:hover {
+            transform: scale(1.02);
+        }
+
+        .timeline-date {
+            display: inline-block;
+            background: var(--uz-blue);
+            color: white;
+            font-weight: 700;
+            font-size: 0.85rem;
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-bottom: 10px;
+        }
+
+        .timeline-item:nth-child(even) .timeline-date {
+            background: var(--uz-green);
+        }
+
+        /* Interactive Structure Explorer (Tabs & Accordion) */
+        .structure-container {
+            background: var(--uz-white);
+            border-radius: 24px;
+            padding: 35px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .tabs-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #EEF2F6;
+            padding-bottom: 15px;
+        }
+
+        .tab-btn {
+            padding: 10px 18px;
+            border-radius: 12px;
+            border: 1px solid #E2E8F0;
+            background: var(--bg-light);
+            font-family: inherit;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            cursor: pointer;
+            transition: all 0.25s;
+        }
+
+        .tab-btn.active {
+            background: var(--uz-blue);
+            color: var(--uz-white);
+            border-color: var(--uz-blue);
+            box-shadow: 0 4px 12px rgba(0, 153, 181, 0.25);
+        }
+
+        .tab-panel {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .article-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .article-card {
+            background: var(--bg-light);
+            padding: 20px;
+            border-radius: 14px;
+            border-left: 4px solid var(--uz-green);
+        }
+
+        .article-card h4 {
+            color: var(--uz-blue-dark);
+            margin-bottom: 8px;
+            font-size: 1.05rem;
+        }
+
+        /* 2023 Reform Comparison */
+        .reform-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .reform-box {
+            background: var(--uz-white);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .reform-box.new {
+            border: 2px solid var(--uz-green);
+            position: relative;
+        }
+
+        .badge-new {
+            position: absolute;
+            top: -14px;
+            right: 24px;
+            background: var(--uz-green);
+            color: white;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .reform-list {
+            list-style: none;
+            margin-top: 15px;
+        }
+
+        .reform-list li {
+            padding: 10px 0;
+            border-bottom: 1px dashed #E2E8F0;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        /* Interactive Quiz */
+        .quiz-wrapper {
+            background: linear-gradient(135deg, var(--uz-blue-dark), #005b70);
+            color: var(--uz-white);
+            border-radius: 28px;
+            padding: 45px 35px;
+            max-width: 850px;
+            margin: 0 auto;
+            box-shadow: 0 20px 50px rgba(0, 119, 145, 0.3);
+        }
+
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .quiz-question {
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 24px;
+        }
+
+        .quiz-options {
+            display: grid;
+            gap: 12px;
+        }
+
+        .quiz-opt {
+            background: rgba(255, 255, 255, 0.12);
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            color: white;
+            padding: 16px 20px;
+            border-radius: 14px;
+            text-align: left;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s;
+        }
+
+        .quiz-opt:hover:not(:disabled) {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateX(6px);
+        }
+
+        .quiz-opt.correct {
+            background: var(--uz-green);
+            border-color: #fff;
+        }
+
+        .quiz-opt.wrong {
+            background: var(--uz-red);
+            border-color: #fff;
+        }
+
+        .quiz-feedback {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 12px;
+            background: rgba(0, 0, 0, 0.25);
+            display: none;
+        }
+
+        /* Greeting Card Generator */
+        .postcard-section {
+            background: var(--uz-white);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: var(--shadow-card);
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 35px;
+            align-items: center;
+        }
+
+        .postcard-preview {
+            background: linear-gradient(160deg, var(--uz-blue) 0%, var(--uz-blue-dark) 48%, var(--uz-red) 49%, var(--uz-red) 51%, var(--uz-green) 52%, var(--uz-green-dark) 100%);
+            border-radius: 20px;
+            padding: 30px;
+            color: white;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            position: relative;
+        }
+
+        .postcard-inner {
+            background: rgba(255,255,255,0.95);
+            color: var(--text-dark);
+            border-radius: 14px;
+            padding: 25px 20px;
+        }
+
+        .input-group {
+            margin-bottom: 16px;
+        }
+
+        .input-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+            font-size: 0.9rem;
+        }
+
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 10px;
+            border: 1.5px solid #CBD5E1;
+            font-family: inherit;
+            font-size: 0.95rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #101923;
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 60px;
+            border-top: 6px solid var(--uz-green);
+        }
+
+        @media (max-width: 850px) {
+            .hero-stats { grid-template-columns: repeat(2, 1fr); }
+            .reform-grid, .postcard-section { grid-template-columns: 1fr; }
+            .timeline::before { left: 20px; }
+            .timeline-item, .timeline-item:nth-child(even) {
+                padding-left: 50px;
+                padding-right: 0;
+                justify-content: flex-start;
+            }
+            .timeline-dot { left: 20px; }
+            .nav-links { display: none; }
+            .date-badge { font-size: 3rem; }
+            .hero h1 { font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Flag Stripes -->
+    <div class="flag-ribbon">
+        <div class="ribbon-blue"></div>
+        <div class="ribbon-red"></div>
+        <div class="ribbon-white"></div>
+        <div class="ribbon-green"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="#" class="nav-brand">
+            <div class="mini-flag">
+                <div></div><div></div><div></div><div></div><div></div>
+            </div>
+            <span>КОНСТИТУЦИЯ РУз</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#symbolism">Цвета флага</a></li>
+            <li><a href="#history">История</a></li>
+            <li><a href="#structure">Структура и статьи</a></li>
+            <li><a href="#reform">Обновление 2023</a></li>
+            <li><a href="#quiz">Викторина</a></li>
+            <li><a href="#greeting">Открытка</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-card">
+            <div class="crescent-stars">🌙 ★★★★★★★★★★★★ • Государственный праздник</div>
+            <div class="date-badge">8 ДЕКАБРЯ</div>
+            <h1>День Конституции Республики Узбекистан</h1>
+            <p>Основной Закон суверенного, демократического, правового, социального и светского государства — гарант прав, свобод и процветания каждого гражданина.</p>
+            
+            <div class="hero-stats">
+                <div class="stat-box">
+                    <span class="stat-num">1992</span>
+                    <span class="stat-label">Год принятия</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-num">6</span>
+                    <span class="stat-label">Разделов</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-num">27</span>
+                    <span class="stat-label">Глав</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-num">155</span>
+                    <span class="stat-label">Статей (новая ред.)</span>
+                </div>
+            </div>
+
+            <div class="btn-group">
+                <a href="#history" class="btn btn-primary">📜 Изучить историю</a>
+                <a href="#quiz" class="btn btn-secondary">🧠 Пройти тест знаний</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Flag Colors Symbolism -->
+    <section id="symbolism">
+        <div class="section-header">
+            <span class="section-tag">Государственная символика</span>
+            <h2>Символика цветов флага и Конституции</h2>
+            <div class="section-line"></div>
+        </div>
+        <div class="symbolism-grid">
+            <div class="sym-card">
+                <div class="sym-icon" style="background: var(--uz-blue);">💧</div>
+                <h3>Небесно-голубой</h3>
+                <p>Символ чистого неба и чистой воды — источников жизни. Олицетворяет мир, стабильность и верховенство права, закреплённые в первой главе Конституции.</p>
+            </div>
+            <div class="sym-card red">
+                <div class="sym-icon" style="background: var(--uz-red);">❤️</div>
+                <h3>Красные полосы</h3>
+                <p>Жизненная сила, пульсирующая в каждом живом существе, а также неразрывная связь между правами человека и обязанностями государства защищать личность.</p>
+            </div>
+            <div class="sym-card white">
+                <div class="sym-icon" style="background: #64748B;">🕊️</div>
+                <h3>Белый цвет</h3>
+                <p>Символ святого мира, чистоты помыслов, справедливости и светлого будущего. На белом фоне расположены 12 звёзд и полумесяц — символ молодого независимого государства.</p>
+            </div>
+            <div class="sym-card green">
+                <div class="sym-icon" style="background: var(--uz-green);">🌿</div>
+                <h3>Зелёный цвет</h3>
+                <p>Благодатная природа, обновление, плодородие и прогресс. В обновлённой Конституции впервые закреплены экологические права граждан и защита окружающей среды.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- History Timeline -->
+    <section id="history">
+        <div class="section-header">
+            <span class="section-tag">Путь становления</span>
+            <h2>История создания Основного Закона</h2>
+            <div class="section-line"></div>
+        </div>
+
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <span class="timeline-date">20 июня 1990 года</span>
+                    <h3>Декларация о суверенитете</h3>
+                    <p>На второй сессии Верховного Совета была принята Декларация о суверенитете Узбекистана и создана Конституционная комиссия из 64 человек.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <span class="timeline-date">31 августа 1991 года</span>
+                    <h3>Провозглашение Независимости</h3>
+                    <p>Принят Закон «Об основах государственной независимости Республики Узбекистан», заложивший правовой фундамент будущей Конституции.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <span class="timeline-date">Сентябрь — Ноябрь 1992 года</span>
+                    <h3>Всенародное обсуждение проекта</h3>
+                    <p>Проект Конституции дважды публиковался в печати. Граждане направили более 6 000 предложений и замечаний, которые учли при доработке текста.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <span class="timeline-date">8 декабря 1992 года</span>
+                    <h3>Принятие Конституции РУз</h3>
+                    <p>На XI сессии Верховного Совета XII созыва единогласно принята первая Конституция независимого Узбекистана. 8 декабря объявлено всенародным праздником.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <span class="timeline-date">30 апреля 2023 года</span>
+                    <h3>Всенародный референдум</h3>
+                    <p>Впервые в истории страны Конституция принята в новой редакции путём всенародного референдума (вступила в силу 1 мая 2023 года). Текст обновился на 65%.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Structure Explorer -->
+    <section id="structure">
+        <div class="section-header">
+            <span class="section-tag">Интерактивный справочник</span>
+            <h2>Структура Конституции Узбекистана</h2>
+            <div class="section-line"></div>
+        </div>
+
+        <div class="structure-container">
+            <div class="tabs-nav">
+                <button class="tab-btn active" onclick="openTab(event, 'sec1')">Раздел I. Основные принципы</button>
+                <button class="tab-btn" onclick="openTab(event, 'sec2')">Раздел II. Права и свободы</button>
+                <button class="tab-btn" onclick="openTab(event, 'sec3')">Раздел III. Общество и личность</button>
+                <button class="tab-btn" onclick="openTab(event, 'sec4')">Раздел IV. Административное устройство</button>
+                <button class="tab-btn" onclick="openTab(event, 'sec5')">Раздел V. Государственная власть</button>
+                <button class="tab-btn" onclick="openTab(event, 'sec6')">Раздел VI. Изменение Конституции</button>
+            </div>
+
+            <div id="sec1" class="tab-panel active">
+                <h3>Раздел I. Основные принципы (Статьи 1–18)</h3>
+                <p>Закрепляет суверенитет, народовластие, верховенство Конституции и закона, а также принципы внешней политики.</p>
+                <div class="article-grid">
+                    <div class="article-card">
+                        <h4>Статья 1</h4>
+                        <p>Узбекистан — суверенное, демократическое, правовое, социальное и светское государство с республиканской формой правления.</p>
+                    </div>
+                    <div class="article-card">
+                        <h4>Статья 4</h4>
+                        <p>Государственным языком Республики Узбекистан является узбекский язык. Обеспечивается уважительное отношение к языкам всех наций и народностей.</p>
+                    </div>
+                    <div class="article-card">
+                        <h4>Статья 7</h4>
+                        <p>Народ является единственным источником государственной власти.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="sec2" class="tab-panel">
+                <h3>Раздел II. Основные права, свободы и обязанности человека и гражданина (Статьи 19–64)</h3>
+                <p>Самый масштабный блок: включает личные, политические, экономические, социальные, культурные и экологические права.</p>
+                <div class="article-grid">
+                    <div class="article-card">
+                        <h4>Статья 25 — Право на жизнь</h4>
+                        <p>Право на жизнь является неотъемлемым правом каждого человека. В Республике Узбекистан смертная казнь запрещается.</p>
+                    </div>
+                    <div class="article-card">
+                        <h4>Статья 27 — Правило Миранды</h4>
+                        <p>При задержании лицу на понятном ему языке разъясняются его права и основания задержания. Никто не обязан свидетельствовать против себя и близких.</p>
+                    </div>
+                    <div class="article-card">
+                        <h4>Статья 49 — Экология</h4>
+                        <p>Каждый имеет право на благоприятную окружающую среду, достоверную информацию о её состоянии.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="sec3" class="tab-panel">
+                <h3>Раздел III. Общество и личность (Статьи 65–82)</h3>
+                <p>Регулирует экономические основы общества, институты гражданского общества, семью, детей, молодёжь и СМИ.</p>
+                <div class="article-grid">
+                    <div class="article-card">
+                        <h4>Статья 65 — Рыночная экономика</h4>
+                        <p>Государство гарантирует свободу экономической деятельности, предпринимательства и труда, равноправие и защиту всех форм собственности.</p>
+                    </div>
+                    <div class="article-card">
+                        <h4>Статья 76 — Семья</h4>
+                        <p>Семья является основной ячейкой общества и находится под охраной общества и государства. Брак основывается на свободном согласии и равноправии.</p>
+                    </div>
+                    <div class="article-card">
+                        <h4>Статья 81 — Свобода СМИ</h4>
+                        <p>Средства массовой информации свободны. Цензура не допускается.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="sec4" class="tab-panel">
+                <h3>Раздел IV. Административно-территориальное и государственное устройство (Статьи 83–90)</h3>
+                <p>Определяет состав страны: области, районы, города, посёлки, кишлаки, аулы, а также суверенную Республику Каракалпакстан.</p>
+                <div class="article-grid">
+                    <div class="article-card">
+                        <h4>Статья 83</h4>
+                        <p>Республика Узбекистан состоит из областей, районов, городов, посёлков, кишлаков, аулов, а также Республики Каракалпакстан.</p>
+                    </div>
+                    <div class="article-card">
+                        <h4>Статья 85</h4>
+                        <p>Суверенная Республика Каракалпакстан входит в состав Республики Узбекистан и имеет собственную Конституцию.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="sec5" class="tab-panel">
+                <h3>Раздел V. Организация государственной власти (Статьи 91–153)</h3>
+                <p>Определяет полномочия Олий Мажлиса (Законодательная палата и Сенат), Президента, Кабинета Министров, судебной власти и органов на местах.</p>
+                <div class="article-grid">
+                    <div class="article-card">
+                        <h4>Олий Мажлис (Парламент)</h4>
+                        <p>Высший государственный представительный орган, состоящий из двух палат — Законодательной палаты (150 депутатов) и Сената (65 сенаторов).</p>
+                    </div>
+                    <div class="article-card">
+                        <h4>Президент РУз</h4>
+                        <p>Глава государства, обеспечивающий согласованное функционирование и взаимодействие органов государственной власти.</p>
+                    </div>
+                    <div class="article-card">
+                        <h4>Судебная власть</h4>
+                        <p>Действует независимо от законодательной и исполнительной власти, политических партий и иных институтов.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="sec6" class="tab-panel">
+                <h3>Раздел VI. Порядок изменения Конституции (Статьи 154–155)</h3>
+                <p>Описывает строгий порядок внесения поправок и пересмотра Основного Закона для сохранения его стабильности.</p>
+                <div class="article-grid">
+                    <div class="article-card">
+                        <h4>Статья 154</h4>
+                        <p>Изменения в Конституцию вносятся законом, принятым большинством не менее двух третей от общего числа депутатов Законодательной палаты и членов Сената, либо всенародным референдумом.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2023 Constitutional Reform -->
+    <section id="reform">
+        <div class="section-header">
+            <span class="section-tag">Эволюция права</span>
+            <h2>Что изменилось в новой редакции 2023 года?</h2>
+            <div class="section-line"></div>
+        </div>
+
+        <div class="reform-grid">
+            <div class="reform-box">
+                <h3>📘 Редакция 1992 года</h3>
+                <ul class="reform-list">
+                    <li><span>•</span> <strong>128 статей</strong> (6 разделов, 26 глав)</li>
+                    <li><span>•</span> Принцип: «Государство — общество — человек»</li>
+                    <li><span>•</span> Нормы о правах человека были рамочными</li>
+                    <li><span>•</span> Срок полномочий Президента — 5 лет</li>
+                </ul>
+            </div>
+
+            <div class="reform-box new">
+                <span class="badge-new">АКТУАЛЬНАЯ РЕДАКЦИЯ</span>
+                <h3>📗 Новая редакция 2023 года</h3>
+                <ul class="reform-list">
+                    <li><span>✅</span> <strong>155 статей</strong> (увеличение норм в 3,5 раза)</li>
+                    <li><span>✅</span> Новый принцип: <strong>«Человек — общество — государство»</strong></li>
+                    <li><span>✅</span> Прямое действие норм Конституции в судах</li>
+                    <li><span>✅</span> Закреплён статус <strong>социального и светского</strong> государства</li>
+                    <li><span>✅</span> Запрет на лишение единственного жилья без решения суда</li>
+                    <li><span>✅</span> Право на свободный доступ к интернету и защиту данных</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Quiz -->
+    <section id="quiz">
+        <div class="section-header">
+            <span class="section-tag">Проверь себя</span>
+            <h2>Интерактивная викторина</h2>
+            <div class="section-line"></div>
+        </div>
+
+        <div class="quiz-wrapper">
+            <div class="quiz-header">
+                <span id="q-progress">Вопрос 1 из 6</span>
+                <span id="q-score">Счёт: 0</span>
+            </div>
+            <div id="quiz-body">
+                <div class="quiz-question" id="q-text">Загрузка вопроса...</div>
+                <div class="quiz-options" id="q-options"></div>
+                <div class="quiz-feedback" id="q-feedback"></div>
+                <div style="margin-top: 20px; text-align: right;">
+                    <button class="btn btn-secondary" id="next-btn" style="display:none;" onclick="nextQuestion()">Следующий вопрос ➔</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Greeting Card Generator -->
+    <section id="greeting">
+        <div class="section-header">
+            <span class="section-tag">Поздравь близких</span>
+            <h2>Генератор праздничной открытки</h2>
+            <div class="section-line"></div>
+        </div>
+
+        <div class="postcard-section">
+            <div>
+                <h3>Создайте персональное поздравление</h3>
+                <p style="color: var(--text-muted); margin-bottom: 20px;">Введите имя получателя и выберите стиль поздравления — открытка мгновенно обновится.</p>
+                <div class="input-group">
+                    <label for="recipientName">Кому адресовано (Имя):</label>
+                    <input type="text" id="recipientName" placeholder="Например: Дорогой друг / Уважаемый коллега" oninput="updateCard()">
+                </div>
+                <div class="input-group">
+                    <label for="wishSelect">Текст пожелания:</label>
+                    <select id="wishSelect" onchange="updateCard()">
+                        <option value="Пусть в каждом доме царят мир, согласие и благополучие, а Основной Закон всегда остаётся надёжной опорой для новых свершений на благо процветающего Узбекистана!">Официальное и торжественное</option>
+                        <option value="Желаю крепкого здоровья, мира под чистым голубым небом нашей Родины, успехов в делах и уверенности в завтрашнем дне!">Тёплое и душевное</option>
+                        <option value="С Днём Конституции! Пусть справедливость, свобода и взаимоуважение всегда сопровождают вас и ваших близких!">Короткое и яркое</option>
+                    </select>
+                </div>
+                <button class="btn btn-primary" onclick="copyGreeting()">📋 Скопировать текст поздравления</button>
+            </div>
+
+            <div class="postcard-preview">
+                <div class="postcard-inner">
+                    <div style="color: var(--uz-blue); font-weight: 800; font-size: 0.85rem; letter-spacing: 1px;">8 ДЕКАБРЯ • ДЕНЬ КОНСТИТУЦИИ РУз</div>
+                    <h3 id="cardTitle" style="margin: 12px 0; color: var(--uz-green-dark); font-size: 1.4rem;">Уважаемый соотечественник!</h3>
+                    <p id="cardText" style="font-size: 0.95rem; color: var(--text-dark); margin-bottom: 15px;">Пусть в каждом доме царят мир, согласие и благополучие, а Основной Закон всегда остаётся надёжной опорой для новых свершений на благо процветающего Узбекистана!</p>
+                    <div style="font-weight: 700; color: var(--uz-red); font-size: 0.9rem;">🇺🇿 С праздником! 🇺🇿</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="mini-flag" style="margin: 0 auto 15px; width: 48px; height: 30px;">
+            <div></div><div></div><div></div><div></div><div></div>
+        </div>
+        <h3>День Конституции Республики Узбекистан — 8 декабря</h3>
+        <p style="opacity: 0.75; font-size: 0.9rem; margin-top: 8px;">Интерактивный информационный портал • Сделано с уважением к Основному Закону</p>
+    </footer>
+
+    <script>
+        // Tabs Logic
+        function openTab(evt, tabId) {
+            const panels = document.querySelectorAll('.tab-panel');
+            panels.forEach(p => p.classList.remove('active'));
+            const btns = document.querySelectorAll('.tab-btn');
+            btns.forEach(b => b.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            evt.currentTarget.classList.add('active');
+        }
+
+        // Quiz Data
+        const quizData = [
+            {
+                q: "Когда была принята первая Конституция независимой Республики Узбекистан?",
+                opts: ["31 августа 1991 года", "8 декабря 1992 года", "18 ноября 1991 года", "2 июля 1992 года"],
+                ans: 1,
+                info: "Верно! 8 декабря 1992 года на XI сессии Верховного Совета была принята Конституция РУз."
+            },
+            {
+                q: "Сколько статей содержит Конституция Узбекистана в новой редакции 2023 года?",
+                opts: ["128 статей", "140 статей", "155 статей", "170 статей"],
+                ans: 2,
+                info: "Точно! После референдума 30 апреля 2023 года количество статей увеличилось со 128 до 155."
+            },
+            {
+                q: "Какой главный принцип закреплён в обновлённой Конституции Узбекистана?",
+                opts: ["Государство — общество — человек", "Человек — общество — государство", "Общество — государство — закон", "Закон — порядок — государство"],
+                ans: 1,
+                info: "Правильно! На первое место поставлены интересы, достоинство и права человека."
+            },
+            {
+                q: "Сколько звёзд изображено на Государственном флаге Узбекистана?",
+                opts: ["7 звёзд", "10 звёзд", "12 звёзд", "15 звёзд"],
+                ans: 2,
+                info: "Верно! 12 звёзд символизируют 12 исторических областей и древний солнечный календарь."
+            },
+            {
+                q: "Кто согласно статье 7 Конституции является единственным источником государственной власти?",
+                opts: ["Президент", "Олий Мажлис", "Народ", "Кабинет Министров"],
+                ans: 2,
+                info: "Совершенно верно! Статья 7 гласит: «Народ является единственным источником государственной власти»."
+            },
+            {
+                q: "Каким путём была принята Конституция в новой редакции 30 апреля 2023 года?",
+                opts: ["Указом Президента", "Постановлением Сената", "Всенародным референдумом", "Решением Конституционного суда"],
+                ans: 2,
+                info: "Правильно! Новая редакция была принята гражданами на всенародном референдуме."
+            }
+        ];
+
+        let currentQ = 0;
+        let score = 0;
+
+        function loadQuestion() {
+            const qObj = quizData[currentQ];
+            document.getElementById('q-progress').innerText = `Вопрос ${currentQ + 1} из ${quizData.length}`;
+            document.getElementById('q-score').innerText = `Счёт: ${score}`;
+            document.getElementById('q-text').innerText = qObj.q;
+            document.getElementById('q-feedback').style.display = 'none';
+            document.getElementById('next-btn').style.display = 'none';
+
+            const optsDiv = document.getElementById('q-options');
+            optsDiv.innerHTML = '';
+            qObj.opts.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'quiz-opt';
+                btn.innerText = opt;
+                btn.onclick = () => checkAnswer(idx, btn);
+                optsDiv.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(selected, btnEl) {
+            const qObj = quizData[currentQ];
+            const allBtns = document.querySelectorAll('.quiz-opt');
+            allBtns.forEach(b => b.disabled = true);
+
+            const fb = document.getElementById('q-feedback');
+            fb.style.display = 'block';
+
+            if (selected === qObj.ans) {
+                btnEl.classList.add('correct');
+                score++;
+                document.getElementById('q-score').innerText = `Счёт: ${score}`;
+                fb.innerHTML = `✅ <strong>Отлично!</strong> ${qObj.info}`;
+            } else {
+                btnEl.classList.add('wrong');
+                allBtns[qObj.ans].classList.add('correct');
+                fb.innerHTML = `❌ <strong>Не совсем так.</strong> ${qObj.info}`;
+            }
+
+            const nextBtn = document.getElementById('next-btn');
+            nextBtn.style.display = 'inline-flex';
+            nextBtn.innerText = currentQ < quizData.length - 1 ? "Следующий вопрос ➔" : "Показать результат 🏆";
+        }
+
+        function nextQuestion() {
+            currentQ++;
+            if (currentQ < quizData.length) {
+                loadQuestion();
+            } else {
+                document.getElementById('quiz-body').innerHTML = `
+                    <div style="text-align:center; padding: 20px 0;">
+                        <h3 style="font-size: 1.8rem; margin-bottom: 12px;">🎉 Викторина завершена!</h3>
+                        <p style="font-size: 1.2rem; margin-bottom: 24px;">Ваш результат: <strong>${score} из ${quizData.length}</strong></p>
+                        <button class="btn btn-secondary" onclick="restartQuiz()">🔄 Пройти заново</button>
+                    </div>
+                `;
+            }
+        }
+
+        function restartQuiz() {
+            currentQ = 0;
+            score = 0;
+            document.getElementById('quiz-body').innerHTML = `
+                <div class="quiz-question" id="q-text"></div>
+                <div class="quiz-options" id="q-options"></div>
+                <div class="quiz-feedback" id="q-feedback"></div>
+                <div style="margin-top: 20px; text-align: right;">
+                    <button class="btn btn-secondary" id="next-btn" style="display:none;" onclick="nextQuestion()">Следующий вопрос ➔</button>
+                </div>
+            `;
+            loadQuestion();
+        }
+
+        // Greeting Card Logic
+        function updateCard() {
+            const name = document.getElementById('recipientName').value.trim();
+            const wish = document.getElementById('wishSelect').value;
+            document.getElementById('cardTitle').innerText = name ? `${name}!` : "Уважаемый соотечественник!";
+            document.getElementById('cardText').innerText = wish;
+        }
+
+        function copyGreeting() {
+            const title = document.getElementById('cardTitle').innerText;
+            const text = document.getElementById('cardText').innerText;
+            const fullText = `🇺🇿 ${title}\n${text}\nС Днём Конституции Республики Узбекистан (8 декабря)!`;
+            navigator.clipboard.writeText(fullText).then(() => {
+                alert("Текст поздравления скопирован в буфер обмена!");
+            });
+        }
+
+        // Init
+        loadQuestion();
+    </script>
+</body>
+</html>
